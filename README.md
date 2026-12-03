@@ -49,3 +49,50 @@ TugasAkhirWebII/
 ├── script.js                # Logika pencarian, filter, & kontrol sidebar
 └── README.md                # Dokumentasi proyek
 ```
+
+Struktur Database (db_todo)
+Aplikasi menggunakan 5 tabel relasional di MySQL:
+
+users — Menyimpan data akun pengguna (id, nama, username, password).
+
+groups — Menyimpan daftar ruang kolaborasi (id, nama_grup, kode_grup, dibuat_oleh).
+
+group_members — Relasi keanggotaan antara pengguna dan grup (id, group_id, user_id).
+
+todos — Menyimpan seluruh data tugas (id, user_id, group_id, ditugaskan_ke, judul, deskripsi, prioritas, is_blocker, status, tanggal, dibuat_pada).
+
+dataset_training — Menyimpan korpus token fitur dan label kelas untuk perhitungan probabilitas Naive Bayes (id, teks_fitur, label, sumber).
+
+Cara Instalasi & Menjalankan di Lokal
+Kloning atau Salin Proyek:
+Letakkan folder proyek ke dalam direktori htdocs XAMPP Anda:
+
+Bash
+git clone <url-repository-anda> C:\xampp\htdocs\TugasAkhirWebII
+Jalankan Layanan XAMPP:
+Buka XAMPP Control Panel, lalu aktifkan modul Apache dan MySQL.
+
+Konfigurasi Database:
+
+Buka http://localhost/phpmyadmin di browser.
+
+Buat database baru dengan nama db_todo.
+
+Impor atau jalankan skrip SQL pembuatan 5 tabel (users, groups, group_members, todos, dataset_training) beserta data latih awal.
+
+Sesuaikan Koneksi (Jika Diperlukan):
+Periksa file proses/koneksi.php dan pastikan kredensial database sesuai dengan pengaturan lokal Anda (host: localhost, user: root, pass: "", db: db_todo).
+
+Akses Aplikasi:
+Buka browser dan kunjungi:
+
+Plaintext
+http://localhost/TugasAkhirWebII/register.php
+Daftarkan akun baru, masuk melalui login.php, dan mulai kelola daftar tugas Anda.
+
+Alur Kerja Algoritma Naive Bayes
+Tokenisasi & Ekstraksi Fitur: Menggabungkan teks judul dan deskripsi, membersihkan tanda baca, membuang stopwords, serta mengonversi jarak hari tenggat (FITUR_HARI_INI, FITUR_BESOK, FITUR_DEKAT, FITUR_JAUH, FITUR_TANPA_TANGGAL) dan status blocker (FITUR_BLOCKER_YA, FITUR_BLOCKER_TIDAK) menjadi token fitur.
+
+Perhitungan Log-Probability & Laplace Smoothing: Menghitung Prior Probability tiap kelas serta Likelihood tiap token dengan penambahan +1 (Laplace Smoothing) untuk menghindari probabilitas nol pada kata baru.
+
+Keputusan Kelas (Maximum A Posteriori): Memilih kelas dengan nilai logaritma probabilitas tertinggi sebagai label prioritas tugas.
