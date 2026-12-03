@@ -1,0 +1,775 @@
+/* Reset Dasar */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+    padding-bottom: 48px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header / Navbar */
+.navbar {
+    background-color: #ffffff;
+    border-bottom: 4px solid #0f172a;
+    padding: 16px 0;
+    margin-bottom: 28px;
+}
+
+.navbar-isi {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background-color: #fde047;
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 18px;
+    border-top: 2px solid #0f172a;
+    border-left: 2px solid #0f172a;
+    border-bottom: 4px solid #0f172a;
+    border-right: 4px solid #0f172a;
+    border-radius: 8px;
+}
+
+.brand h1 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+/* Standar Neo-Brutalist: Kartu, Panel, dan Tombol Utama */
+.card,
+.sidebar-rekomendasi,
+.rekom-card,
+.btn-utama,
+.btn-outline {
+    border-top: 2px solid #0f172a;
+    border-left: 2px solid #0f172a;
+    border-bottom: 4px solid #0f172a;
+    border-right: 4px solid #0f172a;
+    border-radius: 10px;
+}
+
+.card {
+    background-color: #ffffff;
+    padding: 18px;
+}
+
+/* Tombol Header & Tombol Utama */
+.btn-outline {
+    background-color: #ffffff;
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-outline:hover {
+    background-color: #e2e8f0;
+}
+
+.btn-utama {
+    background-color: #2563eb;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 18px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-utama:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-utama:active,
+.btn-outline:active {
+    transform: translate(1px, 1px);
+}
+
+/* Layout Utama: Workspace + Collapsible Sidebar Kanan */
+.main-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 24px;
+    align-items: start;
+}
+
+.main-layout.sidebar-tertutup {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.sidebar-rekomendasi.tertutup {
+    display: none;
+}
+
+/* Form Tambah Todo */
+.form-tambah {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.input-teks,
+.input-select,
+.input-tanggal,
+.input-cari {
+    border: 2px solid #0f172a;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    color: #0f172a;
+    background-color: #ffffff;
+    outline: none;
+    font-family: inherit;
+}
+
+.input-teks:focus,
+.input-select:focus,
+.input-tanggal:focus,
+.input-cari:focus {
+    background-color: #f8fafc;
+    box-shadow: 2px 2px 0 #0f172a;
+}
+
+.input-teks {
+    flex: 1 1 240px;
+    min-width: 0;
+}
+
+.form-grup-kanan {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.input-select,
+.input-tanggal {
+    cursor: pointer;
+}
+
+/* Bar Pencarian & Filter Pills */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.input-cari {
+    flex: 1 1 220px;
+    max-width: 320px;
+}
+
+.filter-tombol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pill {
+    background-color: #ffffff;
+    color: #0f172a;
+    border: 2px solid #0f172a;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.pill:hover {
+    background-color: #e2e8f0;
+}
+
+.pill.active {
+    background-color: #0f172a;
+    color: #ffffff;
+}
+
+/* Header Seksi Daftar Todo */
+.section-header {
+    margin-bottom: 14px;
+}
+
+.section-header h2 {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+/* Daftar Todo Utama: Grid 2 Kolom di Desktop */
+.todo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.todo-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    transition: background-color 0.15s ease;
+}
+
+.todo-card.card-selesai {
+    background-color: #f8fafc;
+}
+
+.todo-atas {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.checkbox-box {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-top: 1px;
+    border: 2px solid #0f172a;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.checkbox-box:hover {
+    background-color: #e2e8f0;
+}
+
+.checkbox-box.checked {
+    background-color: #16a34a;
+    color: #ffffff;
+}
+
+.todo-judul {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 700;
+    word-break: break-word;
+}
+
+.todo-judul.coret {
+    text-decoration: line-through;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.btn-hapus {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #dc2626;
+    text-decoration: none;
+    padding: 4px 8px;
+    border: 1.5px solid #fca5a5;
+    border-radius: 6px;
+    background-color: #fef2f2;
+}
+
+.btn-hapus:hover {
+    background-color: #fee2e2;
+    border-color: #dc2626;
+}
+
+.todo-bawah {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px dashed #cbd5e1;
+}
+
+.todo-tanggal {
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+}
+
+/* Badge Warna Kontras Tingkat Kepentingan */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+}
+
+/* Merah lembut: Sangat Penting */
+.badge-sangat_penting {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1.5px solid #f87171;
+}
+
+/* Kuning / Amber: Penting */
+.badge-penting {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 1.5px solid #fbbf24;
+}
+
+/* Biru lembut: Normal */
+.badge-normal {
+    background-color: #dbeafe;
+    color: #1e40af;
+    border: 1.5px solid #60a5fa;
+}
+
+/* State Kosong */
+.kosong {
+    text-align: center;
+    padding: 36px 20px;
+    color: #475569;
+    font-weight: 600;
+}
+
+/* Panel Sidebar Rekomendasi Kanan */
+.sidebar-rekomendasi {
+    background-color: #ffffff;
+    padding: 20px;
+    position: sticky;
+    top: 20px;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.sidebar-header h3 {
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.link-tutup {
+    background: none;
+    border: none;
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.link-tutup:hover {
+    color: #0f172a;
+}
+
+.sidebar-desc {
+    font-size: 13px;
+    color: #475569;
+    margin-bottom: 16px;
+}
+
+.rekom-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rekom-card {
+    background-color: #f8fafc;
+    padding: 14px;
+}
+
+.rekom-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.rekom-rank {
+    color: #0f172a;
+    background-color: #fde047;
+    padding: 2px 8px;
+    border: 1.5px solid #0f172a;
+    border-radius: 4px;
+}
+
+.rekom-tgl {
+    color: #475569;
+}
+
+.rekom-judul {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    word-break: break-word;
+}
+
+.rekom-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.link-selesai {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f172a;
+    background-color: #dcfce7;
+    border: 1.5px solid #0f172a;
+    border-radius: 6px;
+    padding: 4px 10px;
+    text-decoration: none;
+}
+
+.link-selesai:hover {
+    background-color: #bbf7d0;
+}
+
+.rekom-kosong {
+    text-align: center;
+    padding: 24px 12px;
+    background-color: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+}
+
+/* Responsif Tablet & Mobile */
+@media (max-width: 960px) {
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar-rekomendasi {
+        position: static;
+        order: -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .todo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .input-cari {
+        max-width: 100%;
+    }
+
+    .form-grup-kanan {
+        width: 100%;
+    }
+
+    .input-select,
+    .input-tanggal,
+    .btn-utama {
+        flex: 1 1 auto;
+    }
+}
+
+/* Navbar kanan & user chip */
+.navbar-kanan {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.user-chip {
+    font-size: 13px;
+    font-weight: 700;
+    background-color: #fde047;
+    color: #0f172a;
+    padding: 6px 12px;
+    border: 2px solid #0f172a;
+    border-radius: 999px;
+}
+
+.btn-logout {
+    text-decoration: none;
+    color: #dc2626;
+}
+
+.btn-logout:hover {
+    background-color: #fee2e2;
+}
+
+/* Halaman Auth (Login & Daftar) */
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 26px;
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.auth-tabs .pill {
+    text-decoration: none;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-field label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.form-field .input-teks {
+    width: 100%;
+    flex: none;
+}
+
+.alert-error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 2px solid #dc2626;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+/* Panel Grup */
+.grup-panel-isi {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.grup-judul {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.kode-badge {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-left: 6px;
+}
+
+.grup-aksi,
+.grup-form {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.daftar-grup-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed #cbd5e1;
+}
+
+.teks-kecil {
+    font-size: 12px;
+    color: #475569;
+}
+
+/* Checkbox Blocker di Form */
+.checkbox-blocker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: 2px solid #0f172a;
+    border-radius: 8px;
+    background-color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkbox-blocker input {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+/* Filter Status */
+.filter-status-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.pill-kecil {
+    padding: 4px 12px;
+    font-size: 12px;
+}
+
+/* Kontrol Status & Blocker pada Kartu Todo */
+.todo-meta-orang {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.pic-tag {
+    background-color: #e0f2fe;
+    color: #0369a1;
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
+.todo-kontrol {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.select-status {
+    border: 2px solid #0f172a;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.status-belum {
+    background-color: #f1f5f9;
+    color: #334155;
+}
+
+.status-proses {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.status-selesai {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.btn-blocker {
+    background-color: #ffffff;
+    color: #475569;
+    border: 1.5px solid #94a3b8;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-blocker:hover {
+    border-color: #dc2626;
+    color: #dc2626;
+}
+
+.btn-blocker.aktif {
+    background-color: #dc2626;
+    color: #ffffff;
+    border-color: #0f172a;
+}
+
+.badge-blocker {
+    background-color: #dc2626;
+    color: #ffffff;
+    border: 1.5px solid #0f172a;
+}
+
+.card-blocker {
+    background-color: #fff5f5;
+    border-color: #dc2626;
+}
+
+.link-selesai {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.btn-hapus {
+    cursor: pointer;
+    font-family: inherit;
+}
