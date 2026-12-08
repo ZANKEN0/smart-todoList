@@ -335,7 +335,7 @@ function label_status($status) {
             </div>
 
             <p class="sidebar-desc">
-                Urutan otomatis: <strong>Blocker</strong> &rarr; <strong>Sedang Proses</strong> &rarr; <strong>Tenggat Terdekat</strong> &rarr; <strong>Prioritas</strong>.
+                Urutan otomatis: <strong>Tingkat Kepentingan</strong> &rarr; <strong>Tenggat Tanggal</strong> &rarr; <strong>Blocker</strong>.
             </p>
 
             <?php if (count($rekomendasi) === 0): ?>
